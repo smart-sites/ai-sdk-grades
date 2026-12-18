@@ -38,3 +38,21 @@ git push --follow-tags
 The `Publish` workflow checks the tag matches `package.json`, runs the tests (which build `dist/`) and publishes
 with provenance. Keep `VERSION` in `src/index.ts` (sent in the User-Agent) in step with `package.json`.
 
+## AI SDK tools registry (ai-sdk.dev/resources/tools), only after the package is on npm
+
+The listing is a pull request to `vercel/ai` that adds one entry to `content/tools-registry/registry.ts`
+(guide: `contributing/add-new-tool-to-registry.md`). The branch is already pushed to the mikemelen fork
+(`mikemelen/ai`, branch `feat/add-tool-grades`, one commit, 32 added lines). Open the pull request after the first
+publish:
+
+```sh
+gh pr create --repo vercel/ai --head mikemelen:feat/add-tool-grades --base main --title "feat(tools-registry): add grades" --body-file docs/ai-sdk-registry-pr.md
+```
+
+Notes:
+- The registry asks for `docsUrl` on your own website; the entry points to the GitHub README for now. If a
+  www.grades.com page about the AI SDK tools is added later, update `docsUrl` on the branch.
+- The PR template's first checkbox says unsigned commits cannot be merged. The branch commit is unsigned (made from
+  the CLI). A maintainer squash merge signs it; if a reviewer asks, edit the file once in the GitHub web editor on
+  the branch (web edits are signed) and push nothing else.
+- If `main` moved a lot before you open it: `gh repo sync mikemelen/ai -b main`, then rebase the branch.
